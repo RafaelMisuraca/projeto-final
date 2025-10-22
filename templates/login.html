@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Login - Projeto Wayne{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <form id="login_form">
+        <h1>Login</h1>
+        <div>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" required>
+        </div>
+        <div>
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" required>
+        </div>
+        <button type="submit" id="btn_submit">Entrar</button>
+        <p id="mensagem"></p>
+        <!-- Adicionado link para registro -->
+        <a href="/register" class="form-link">Não tem uma conta? Registre-se</a>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+{% endblock %}

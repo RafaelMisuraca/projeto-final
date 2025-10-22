@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Projeto Wayne{% endblock %}
+
+{% block content %}
+<h1>Bem-vindo ao painel da Wayne Industries</h1>
+
+<div class="card-container">
+    <!-- Tornando card de usuários clicável -->
+    <a href="/usuarios" class="card-link">
+        <div class="card">
+            <h2>Usuários</h2>
+            <p>Total: <span id="total-users">0</span></p>
+        </div>
+    </a>
+
+    <!-- Tornando card de recursos clicável -->
+    <a href="/recursos" class="card-link">
+        <div class="card">
+            <h2>Recursos</h2>
+            <p>Total: <span id="total-resources">0</span></p>
+        </div>
+    </a>
+</div>
+{% endblock %}
+
+<!-- Movido o script para o bloco correto -->
+{% block scripts %}
+<script src="{{url_for('static', filename='js/dashboard.js')}}"></script>
+{% endblock %}

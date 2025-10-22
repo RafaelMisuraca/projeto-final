@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Projeto Wayne{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Sistema Flask</h1>
+            
+            <!-- Adicionado ID para controle dinâmico da navegação -->
+            <ul id="nav-menu">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/usuarios">Usuários</a></li>
+                <!-- Adicionado link para recursos -->
+                <li><a href="/recursos">Recursos</a></li>
+                <li><a href="#" onclick="logout()">Sair</a></li>
+            </ul>
+        </nav>
+        
+        <div class="logo-container">
+            <img src="{{url_for('static', filename='img/logo.png')}}" alt="Logo da Wayne Industries" class="logo">
+        </div>
+    </header>
+
+    <main>
+    {% block content %}
+    
+    {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Projeto Wayne. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+    <!-- Adicionado script para controlar visibilidade do menu -->
+    <script>
+        // Oculta o menu se estiver na página de login ou registro
+        if (window.location.pathname === '/login' || window.location.pathname === '/register') {
+            const navMenu = document.getElementById('nav-menu');
+            if (navMenu) navMenu.style.display = 'none';
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

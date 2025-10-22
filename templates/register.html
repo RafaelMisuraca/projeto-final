@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Registro - Projeto Wayne{% endblock %}
+{% block content %}
+<div class="login-container">
+    <h2>Criar Nova Conta</h2>
+    <form id="register_form">
+        <div>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" required>
+        </div>
+        <div>
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" required>
+        </div>
+        <div>
+            <label for="papel">Papel:</label>
+            <select id="papel" required>
+                <option value="">Selecione...</option>
+                <option value="administrador">Administrador</option>
+                <option value="operador">Operador</option>
+                <option value="usuario">Usuário</option>
+            </select>
+        </div>
+        <button type="submit" id="btn_submit">Registrar</button>
+    </form>
+    <p id="mensagem"></p>
+    <p><a href="/login">Já tem uma conta? Faça login</a></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}" defer></script>
+{% endblock %}
